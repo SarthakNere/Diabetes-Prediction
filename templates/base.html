@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#fbfaf6">
+    <title>{% block title %}WellSpring — Diabetes health check{% endblock %}</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='DiabetesPrediction/css/style.css', v='2') }}">
+    <style>:root { --hero-image: url("{{ url_for('static', filename='DiabetesPrediction/images/Exercises-to-Control-Diabetes.jpg') }}"); }</style>
+</head>
+<body class="{% block body_class %}{% endblock %}">
+    <div class="utility-bar">
+        <span>WELLSPRING HEALTH PROJECT</span>
+        <span><i class="utility-dot"></i> Educational screening · Not a medical diagnosis</span>
+    </div>
+    <header class="site-header" id="top">
+        <a class="brand" href="{{ url_for('home') }}" aria-label="WellSpring home">
+            <span class="brand-mark" aria-hidden="true">✳</span>
+            <span class="brand-word">well<span class="brand-light">spring</span></span>
+        </a>
+        <nav class="main-nav" aria-label="Main navigation">
+            <a class="{% if active_page == 'home' %}active{% endif %}" href="{{ url_for('home') }}">Overview</a>
+            <a class="{% if active_page == 'predict' %}active{% endif %}" href="{{ url_for('predict') }}">Health check</a>
+            <a class="{% if active_page == 'about' %}active{% endif %}" href="{{ url_for('about') }}">About</a>
+        </nav>
+        <a class="header-cta" href="{{ url_for('predict') }}">Begin check <span aria-hidden="true">↗</span></a>
+    </header>
+
+    <main>{% block content %}{% endblock %}</main>
+
+    <footer class="site-footer">
+        <div class="footer-brand">
+            <a class="brand brand-footer" href="{{ url_for('home') }}"><span class="brand-mark" aria-hidden="true">✳</span><span class="brand-word">well<span class="brand-light">spring</span></span></a>
+            <p>Small steps toward a more informed conversation.</p>
+        </div>
+        <span class="footer-disclaimer">This educational tool cannot diagnose, treat, or rule out diabetes.</span>
+        <a class="footer-top" href="#top">Back to top ↑</a>
+    </footer>
+</body>
+</html>

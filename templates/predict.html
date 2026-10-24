@@ -1,0 +1,83 @@
+{% extends "base.html" %}
+{% block title %}Health check — WellSpring{% endblock %}
+{% block body_class %}check-page{% endblock %}
+{% block content %}
+<section class="check-intro">
+    <div class="check-intro-copy">
+        <span class="section-kicker">A private educational screening</span>
+        <h1>Let's start with <em>you.</em></h1>
+        <p>Use values from a healthcare professional when available. Your result is an informational indication—not a diagnosis or a substitute for medical advice.</p>
+    </div>
+    <div class="check-count"><span>01</span><i></i><span>08 health measures</span></div>
+</section>
+
+<section class="check-layout">
+    <div class="form-card">
+        <div class="form-card-heading">
+            <div><span class="section-kicker">Your details</span><h2>A few things we'd like to know.</h2></div>
+            <span class="form-private"><span aria-hidden="true">✓</span> Not saved</span>
+        </div>
+        {% if not has_dataset %}
+        <p class="form-notice" role="status">The screening model is not ready yet. Add <code>diabetes.csv</code> beside <code>application.py</code> to enable predictions.</p>
+        {% endif %}
+        {% if error %}
+        <p class="form-error" role="alert">{{ error }}</p>
+        {% endif %}
+        <form action="{{ url_for('result') }}" method="post">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+            <fieldset class="field-group">
+                <legend><span>01</span> Personal background</legend>
+                <div class="form-grid">
+                    {% for field in fields[:2] %}
+                    <label class="field" for="{{ field.name }}">
+                        <span>{{ field.label }}</span>
+                        <input id="{{ field.name }}" name="{{ field.name }}" type="number" min="0" step="{{ field.step }}" value="{{ field.value }}" placeholder="{{ field.placeholder }}" required>
+                        <small>{{ field.help_text }}</small>
+                        {% if field.error %}<span class="field-error">{{ field.error }}</span>{% endif %}
+                    </label>
+                    {% endfor %}
+                </div>
+            </fieldset>
+            <fieldset class="field-group">
+                <legend><span>02</span> Health measurements</legend>
+                <div class="form-grid">
+                    {% for field in fields[2:] %}
+                    <label class="field" for="{{ field.name }}">
+                        <span>{{ field.label }}</span>
+                        <input id="{{ field.name }}" name="{{ field.name }}" type="number" min="0" step="{{ field.step }}" value="{{ field.value }}" placeholder="{{ field.placeholder }}" required>
+                        <small>{{ field.help_text }}</small>
+                        {% if field.error %}<span class="field-error">{{ field.error }}</span>{% endif %}
+                    </label>
+                    {% endfor %}
+                </div>
+            </fieldset>
+            <div class="form-submit-row">
+                <p>By continuing, remember that this tool is for education only.</p>
+                <button class="button button-primary submit-button" type="submit">See my indication <span aria-hidden="true">↗</span></button>
+            </div>
+        </form>
+        {% if prediction_title %}
+        <section class="result-card{% if prediction_flagged %} is-flagged{% endif %}" aria-live="polite">
+            <span class="result-label">INFORMATIONAL SCREENING RESULT</span>
+            <h2>{{ prediction_title }}</h2>
+            <p>{{ prediction_message }}</p>
+            <p class="result-disclaimer">This result is not a diagnosis. If you have concerns or symptoms, contact a healthcare professional.</p>
+        </section>
+        {% endif %}
+    </div>
+
+    <aside class="check-aside">
+        <div class="aside-image" role="img" aria-label="Health and wellbeing tools"></div>
+        <div class="aside-message">
+            <span class="aside-mark" aria-hidden="true">✳</span>
+            <span class="section-kicker">Keep in mind</span>
+            <h2>You're more than a number.</h2>
+            <p>Health is personal and complex. This tool only sees the numbers you enter—not your full story.</p>
+        </div>
+        <div class="aside-bottom">
+            <span class="aside-lock" aria-hidden="true">⌑</span>
+            <p><strong>Your privacy matters.</strong><br>Your answers are used for this request and aren't stored by the app.</p>
+        </div>
+    </aside>
+</section>
+{% endblock %}
